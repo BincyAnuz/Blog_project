@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .valid-feedback { display: none; }
+    .invalid-feedback { display: none; }
+    input:valid ~ .valid-feedback { display: block; }
+    input:invalid ~ .invalid-feedback { display: block; }
+  </style>
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card p-4 shadow-lg">
+        <h3 class="text-center mb-3">Create an Account</h3>
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" name="username" id="username" required minlength="3">
+            <div class="invalid-feedback">Minimum 3 characters required.</div>
+          </div>
+
+          <!-- First Name -->
+          <div class="mb-3">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control" name="firstname" required>
+            <div class="invalid-feedback">Required field.</div>
+          </div>
+
+          <!-- Last Name -->
+          <div class="mb-3">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" name="lastname" required>
+            <div class="invalid-feedback">Required field.</div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" id="email" required>
+            <div class="invalid-feedback">Enter a valid email.</div>
+          </div>
+
+          <!-- Profile Pic -->
+          <div class="mb-3">
+            <label class="form-label">Profile Picture</label>
+            <input type="file" class="form-control" name="profile_pic" accept="image/*">
+          </div>
+
+          <!-- Contact Number -->
+          <div class="mb-3">
+            <label class="form-label">Contact Number</label>
+            <input type="tel" class="form-control" name="contact_number" pattern="[0-9]{10}" required>
+            <div class="invalid-feedback">Enter a valid 10-digit number.</div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" name="password" id="password" required minlength="6">
+            <div class="invalid-feedback">Minimum 6 characters required.</div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" name="password2" id="password2" required>
+            <div id="passMsg" class="text-danger mt-1"></div>
+          </div>
+
+          <button class="btn btn-primary w-100">Register</button>
+
+          <p class="text-center mt-3">
+            Already registered?
+            <a href="{% url 'login' %}">Login</a>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Live password match validation
+  const pass = document.getElementById("password");
+  const pass2 = document.getElementById("password2");
+  const msg = document.getElementById("passMsg");
+
+  pass2.addEventListener("input", () => {
+      if (pass.value !== pass2.value) {
+          msg.textContent = "Passwords do not match";
+      } else {
+          msg.textContent = "";
+      }
+  });
+</script>
+
+</body>
+</html>

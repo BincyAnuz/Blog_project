@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Update Profile</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">Update Profile</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form action="" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text"
+                                   name="username"
+                                   class="form-control"
+                                   value="{{ profile.username }}"
+                                   required>
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="mb-3">
+                            <label class="form-label">First Name</label>
+                            <input type="text"
+                                   name="firstname"
+                                   class="form-control"
+                                   value="{{ profile.firstname }}"
+                                   required>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="mb-3">
+                            <label class="form-label">Last Name</label>
+                            <input type="text"
+                                   name="lastname"
+                                   class="form-control"
+                                   value="{{ profile.lastname }}"
+                                   required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   value="{{ profile.email }}"
+                                   required>
+                        </div>
+
+                        <!-- Contact Number -->
+                        <div class="mb-3">
+                            <label class="form-label">Contact Number</label>
+                            <input type="tel"
+                                   name="contact_number"
+                                   class="form-control"
+                                   value="{{ profile.contact_number }}"
+                                   required>
+                        </div>
+
+                        <!-- Profile Picture -->
+                        <div class="mb-3">
+                            <label class="form-label">Profile Picture</label>
+
+                            {% if profile.profile_pic %}
+                                <div class="mb-2">
+                                    <img src="{{ profile.profile_pic.url }}"
+                                         alt="Profile Pic"
+                                         class="img-thumbnail"
+                                         width="120">
+                                </div>
+                            {% endif %}
+
+                            <input type="file" name="profile_pic" class="form-control">
+                        </div>
+
+                        <!-- Submit + Cancel -->
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                            <a href="{% url 'user_profile' %}" class="btn btn-secondary">Cancel</a>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
